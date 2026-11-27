@@ -19,15 +19,11 @@
 
 </div>
 
----
-
 ## 📖 About the Project
 
 **DoubtBridge** is a comprehensive native Android application built using **Kotlin and Jetpack Compose**. It provides a seamless, offline-first environment where students can ask academic doubts and faculty can respond efficiently. 
 
 The system eliminates the need for unstructured messaging apps by providing a dedicated platform with **AI-powered smart assistance**, **priority queues** for faculty, and dedicated analytics dashboards for HODs and Admins (HOS). All data is stored locally using **Room Database**, ensuring 100% privacy and offline functionality.
-
----
 
 ## 📱 App Screenshots
 
@@ -83,8 +79,6 @@ The system eliminates the need for unstructured messaging apps by providing a de
 </div>
 
 <br>
----
-
 ## ✨ Key Features
 
 - **Role-based authentication** — Separate dashboards for Student, Faculty (Teacher), HOD, and HOS.
@@ -101,8 +95,6 @@ The system eliminates the need for unstructured messaging apps by providing a de
 - **Settings** — Dark/Light theme toggle, clear chat history, and delete account.
 - **Polished UI** — Material 3 design, gradient background, watermark logo, and smooth animations.
 
----
-
 ## 🛠 Tech Stack
 
 | Layer | Technology |
@@ -118,8 +110,6 @@ The system eliminates the need for unstructured messaging apps by providing a de
 | **Persistence** | SharedPreferences + app-private attachment files |
 | **Build** | Gradle 9.4.1 · AGP 9.2.1 · Kotlin 2.2.10 · KSP |
 | **SDK** | compileSdk / targetSdk 37 · minSdk 24 |
-
----
 
 ## 🚀 How to Run
 
