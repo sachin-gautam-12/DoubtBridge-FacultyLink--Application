@@ -83,11 +83,6 @@ The system eliminates the need for unstructured messaging apps by providing a de
 </div>
 
 <br>
-
-<div align="center">
-  <img src="docs/roles3.png" alt="Role dashboards gallery" width="900">
-</div>
-
 ---
 
 ## ✨ Key Features
