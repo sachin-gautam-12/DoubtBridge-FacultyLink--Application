@@ -9,6 +9,7 @@
 
 | Login | Dashboard | Chat with Professor |
 | :---: | :---: | :---: |
+<p align="center">
 | <img src="docs/login.png" alt="Login screen" width="230"> | <img src="docs/dashboard.png" alt="Student dashboard" width="230"> | <img src="docs/chat.png" alt="Chat screen" width="230"> |
 
 | AI Chatbot | Sidebar Navigation | Profile |
@@ -20,7 +21,7 @@
 | Faculty (Teacher) | HOD | HOS (Admin) |
 | :---: | :---: | :---: |
 | <img src="docs/teacher.png" alt="Teacher dashboard" width="230"> | <img src="docs/hod.png" alt="HOD dashboard" width="230"> | <img src="docs/hos.png" alt="HOS dashboard" width="230"> |
-
+</p>
 <p align="center">
   <img src="docs/roles3.png" alt="Role dashboards gallery" width="900">
 </p>
