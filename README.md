@@ -4,18 +4,7 @@
   <strong>An offline-first, role-based doubt-clearing app for students and faculty — built with Jetpack Compose.</strong>
 </p>
 
-> 🎓 **B.Tech academic project · INT226**
-
----
-
 ## 📱 App Screenshots
-
-### Full app gallery (6 screens)
-
-<p align="center">
-  <img src="docs/portfolio6.png" alt="DoubtBridge 6-screen gallery" width="900">
-</p>
-
 ### Individual screens
 
 | Login | Dashboard | Chat with Professor |
