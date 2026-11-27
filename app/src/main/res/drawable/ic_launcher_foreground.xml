@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DoubtBridge adaptive-icon foreground: a brand-orange speech bubble with a
+  bridge (deck + arched span + piers) cut into it in the dark background colour.
+  All artwork stays inside the 66dp safe circle so no mask clips it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Speech bubble -->
+    <path
+        android:fillColor="#F26E21"
+        android:pathData="M41,34 H67 A11,11 0 0 1 78,45 V59 A11,11 0 0 1 67,70 H41 A11,11 0 0 1 30,59 V45 A11,11 0 0 1 41,34 Z" />
+
+    <!-- Bubble tail -->
+    <path
+        android:fillColor="#F26E21"
+        android:pathData="M42,70 H54 L42,80 Z" />
+
+    <!-- Bridge deck -->
+    <path
+        android:pathData="M35,46 H73"
+        android:fillColor="#00000000"
+        android:strokeColor="#14151A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+
+    <!-- Left pier -->
+    <path
+        android:pathData="M39,48 V60"
+        android:fillColor="#00000000"
+        android:strokeColor="#14151A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+
+    <!-- Right pier -->
+    <path
+        android:pathData="M69,48 V60"
+        android:fillColor="#00000000"
+        android:strokeColor="#14151A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+
+    <!-- Arched span (springs from the pier bases up to the deck) -->
+    <path
+        android:pathData="M41,60 A13,12 0 0 1 67,60"
+        android:fillColor="#00000000"
+        android:strokeColor="#14151A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+</vector>

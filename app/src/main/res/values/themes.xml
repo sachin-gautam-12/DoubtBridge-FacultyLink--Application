@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base XML theme: dark, edge-to-edge, no action bar.
+         All real styling happens in Compose (DoubtBridgeTheme). -->
+    <style name="Theme.DoubtBridge" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/doubtbridge_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- System bar icon colour is driven at runtime by WindowCompat in DoubtBridgeTheme. -->
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+</resources>

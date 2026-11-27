@@ -1,0 +1,5 @@
+<resources>
+    <!-- Only strings that are actually referenced from XML live here.
+         All on-screen copy is defined in the Compose screens. -->
+    <string name="app_name">DoubtBridge</string>
+</resources>

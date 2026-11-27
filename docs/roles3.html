@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DoubtBridge — Role Dashboards</title>
+<style>
+  :root{
+    --bg:#14151A; --surface:#1E1F26; --high:#26272F; --line:#2E2F37;
+    --orange:#F26E21; --orange-d:#D95A12; --text:#F5F5F7; --text2:#9E9EAC;
+    --yellow:#F5B301; --green:#2ECC71; --blue:#3B82F6; --red:#EF4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    width:1260px;min-height:960px;padding:40px 40px 34px;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);
+    background:
+      radial-gradient(900px 500px at 50% 10%,rgba(242,110,33,.18),transparent 70%),
+      linear-gradient(165deg,#15161b 0%,#14151A 48%,#0e0f13 100%);
+  }
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+  .brand{display:flex;align-items:center;gap:15px;}
+  .mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--orange),var(--orange-d));box-shadow:0 12px 28px rgba(242,110,33,.35);}
+  h1{font-size:28px;letter-spacing:-.4px;}
+  .brand p{font-size:12.5px;color:var(--text2);margin-top:2px;}
+  .brand p b{color:var(--orange);font-weight:600;}
+  .meta{text-align:right;font-size:11.5px;color:var(--text2);line-height:1.7;}
+  .pill{padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:600;color:var(--orange);
+    background:rgba(242,110,33,.14);border:1px solid rgba(242,110,33,.25);}
+
+  .row{display:flex;justify-content:center;gap:34px;}
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:11px;}
+  .phone{width:350px;height:820px;border-radius:42px;background:#0b0c10;padding:9px;
+    box-shadow:0 36px 70px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.06),0 0 50px rgba(242,110,33,.09);}
+  .screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);
+    display:flex;flex-direction:column;position:relative;}
+  .status{height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;font-size:10px;font-weight:600;color:#dfe0e6;}
+  .cap{font-size:12px;color:var(--text2);}
+  .cap b{color:var(--text);font-weight:600;}
+  .bar{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:9px;padding:0 12px;
+    background:var(--surface);border-bottom:1px solid rgba(255,255,255,.04);}
+  .bar .t{font-size:15px;font-weight:600;flex:1;}
+  .ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .ib{width:33px;height:33px;display:grid;place-items:center;border-radius:50%;}
+  .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    font-size:11px;font-weight:700;flex:0 0 auto;background:linear-gradient(135deg,#F26E21,#D95A12);}
+  .avatar.blue{background:linear-gradient(135deg,#3B82F6,#1D4ED8);}
+  .avatar.purple{background:linear-gradient(135deg,#8B5CF6,#6D28D9);}
+  .card{background:var(--surface);border:1px solid rgba(255,255,255,.045);border-radius:15px;}
+  .hr{height:1px;background:var(--line);}
+  .body{flex:1;overflow:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:7px;}
+  .h{font-size:17px;font-weight:700;}
+  .sub{font-size:10px;color:var(--text2);}
+  .rowg{display:flex;gap:7px;}
+  .badge{font-size:8px;font-weight:600;padding:2px 6px;border-radius:6px;}
+  .badge.high{background:rgba(229,72,77,.18);color:#E5484D;}
+  .badge.med{background:rgba(245,179,1,.18);color:var(--yellow);}
+  .badge.low{background:rgba(46,204,113,.16);color:var(--green);}
+  .badge.orange{background:rgba(242,110,33,.16);color:var(--orange);}
+  .btn{height:31px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:600;flex:1;}
+  .btn.orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .stat{flex:1;padding:9px;border-radius:12px;background:var(--surface);}
+  .stat .ic{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;}
+  .stat b{display:block;font-size:15px;margin-top:6px;}
+  .stat span{font-size:8.5px;color:var(--text2);}
+  .title{font-size:11.5px;font-weight:600;margin:2px 0;}
+  .doubt{padding:8px;}
+  .doubt .msg{font-size:9.5px;color:var(--text);line-height:1.4;margin:5px 0 6px;}
+  .subject{padding:8px 0;font-size:9.5px;}
+  .subject .code{background:rgba(242,110,33,.16);color:var(--orange);font-size:8px;font-weight:600;padding:2px 6px;border-radius:6px;}
+  .fab{position:absolute;right:12px;bottom:12px;height:40px;padding:0 14px 0 11px;border-radius:999px;
+    display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-d));box-shadow:0 12px 26px rgba(242,110,33,.45);}
+  .teacherperf{padding:9px;display:flex;align-items:center;gap:8px;}
+  .teacherperf .n{font-size:10px;font-weight:600;}
+  .teacherperf .s{font-size:8.5px;color:var(--orange);}
+  .teacherperf .r{text-align:right;font-size:9px;color:var(--green);font-weight:600;}
+  .teacherperf .a{text-align:right;font-size:8px;color:var(--text2);}
+  .prog{height:5px;border-radius:4px;background:var(--high);overflow:hidden;}
+  .prog span{display:block;height:100%;background:var(--orange);border-radius:4px;}
+  .join{padding:7px;}
+  .join .e{font-size:8px;color:var(--text2);}
+  .managed{padding:8px;display:flex;align-items:center;gap:8px;}
+  .managed b{font-size:9.5px;}
+  .managed span{font-size:8px;color:var(--orange);}
+  .del{margin-left:auto;color:var(--red);font-size:13px;}
+  .strip{margin-top:24px;display:flex;justify-content:center;gap:13px;flex-wrap:wrap;}
+  .token{font-size:10px;color:var(--text2);padding:5px 11px;border-radius:999px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:6px;}
+  .sw{width:10px;height:10px;border-radius:3px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark">
+      <svg width="29" height="29" viewBox="0 0 108 108" fill="none">
+        <path d="M41,34 H67 A11,11 0 0 1 78,45 V59 A11,11 0 0 1 67,70 H41 A11,11 0 0 1 30,59 V45 A11,11 0 0 1 41,34 Z" fill="#fff"/>
+        <path d="M42,70 H54 L42,80 Z" fill="#fff"/>
+        <path d="M35,46 H73 M39,48 V60 M69,48 V60" stroke="#F26E21" stroke-width="4" stroke-linecap="round"/>
+        <path d="M41,60 A13,12 0 0 1 67,60" stroke="#F26E21" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div><h1>DoubtBridge <span style="color:var(--orange)">·</span> Role Dashboards</h1>
+      <p>Faculty · HOD · HOS &nbsp;<b>Material 3 · Dark/Orange theme</b></p></div>
+  </div>
+  <div class="meta"><span class="pill">3 SCREENS · @PREVIEW READY</span>
+    <div style="margin-top:7px">com.doubtbridge.app<br>Room v2 · minSdk 24</div></div>
+</header>
+
+<div class="row">
+
+  <!-- ========== TEACHER ========== -->
+  <div class="wrap">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+      <div class="bar"><div class="ib"><svg class="ico"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+        <div class="t">Faculty Dashboard</div>
+        <div class="ib"><svg class="ico"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg></div>
+      </div>
+      <div class="body">
+        <div><div class="h">Good morning, Manish 👋</div><div class="sub">Faculty workspace · answer what matters first</div></div>
+        <div class="rowg">
+          <div class="stat"><div class="ic" style="background:rgba(229,72,77,.18);color:#E5484D"><svg class="ico"><path d="M4 5h16v11H7l-3 3z"/></svg></div><b style="color:#E5484D">1</b><span>High</span></div>
+          <div class="stat"><div class="ic" style="background:rgba(245,179,1,.18);color:#F5B301"><svg class="ico"><path d="M4 5h16v11H7l-3 3z"/></svg></div><b style="color:#F5B301">1</b><span>Medium</span></div>
+          <div class="stat"><div class="ic" style="background:rgba(46,204,113,.16);color:#2ECC71"><svg class="ico"><path d="M4 5h16v11H7l-3 3z"/></svg></div><b style="color:#2ECC71">1</b><span>Low</span></div>
+        </div>
+        <div class="title" style="display:flex;justify-content:space-between">Priority Queue <span style="color:var(--orange);font-size:9px">All queries</span></div>
+
+        <div class="card doubt">
+          <div class="rowg" style="align-items:center">
+            <div class="avatar">AS</div>
+            <div style="flex:1"><div style="font-size:10px;font-weight:600">Aarav Singh</div>
+              <div class="rowg" style="margin-top:3px"><span class="badge high">High</span><span class="badge orange">Pending</span></div></div>
+          </div>
+          <div class="msg">Sir, 3NF example from unit 3 is still not clear. Exam is tomorrow, please help.</div>
+          <div class="rowg"><div class="btn ghost">Reply</div><div class="btn orange">✓ Mark as resolved</div></div>
+        </div>
+
+        <div class="card doubt">
+          <div class="rowg" style="align-items:center">
+            <div class="avatar purple">MJ</div>
+            <div style="flex:1"><div style="font-size:10px;font-weight:600">Meera Joshi</div>
+              <div class="rowg" style="margin-top:3px"><span class="badge med">Medium</span><span class="badge orange">Pending</span></div></div>
+          </div>
+          <div class="msg">Please share the lab record format for DBMS practical.</div>
+          <div class="rowg"><div class="btn ghost">Reply</div><div class="btn orange">✓ Mark as resolved</div></div>
+        </div>
+
+        <div class="card doubt">
+          <div class="rowg" style="align-items:center">
+            <div class="avatar blue">RV</div>
+            <div style="flex:1"><div style="font-size:10px;font-weight:600">Rohit Verma</div>
+              <div class="rowg" style="margin-top:3px"><span class="badge low">Low</span><span class="badge" style="background:rgba(59,130,246,.16);color:#3B82F6">In Progress</span></div></div>
+          </div>
+          <div class="msg">Just confirming the viva timing sir, thank you.</div>
+          <div class="rowg"><div class="btn ghost">Reply</div><div class="btn orange">✓ Mark as resolved</div></div>
+        </div>
+
+        <div class="title">My Subjects &amp; Sections</div>
+        <div class="card" style="padding:8px 10px">
+          <div class="subject rowg" style="align-items:center"><span class="code">CSE-301</span><div style="flex:1">Database Management Systems<br><span class="sub">CSE 3A · 64 students</span></div></div>
+          <div class="hr"></div>
+          <div class="subject rowg" style="align-items:center"><span class="code">CSE-308</span><div style="flex:1">DBMS Lab<br><span class="sub">CSE 3A · 64 students</span></div></div>
+          <div class="hr"></div>
+          <div class="subject rowg" style="align-items:center"><span class="code">CSE-401</span><div style="flex:1">Distributed Systems<br><span class="sub">CSE 4B · 58 students</span></div></div>
+        </div>
+        <div class="fab">✦ &nbsp; AI Assist</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>Teacher</b> — priority queue + AI Assist</div>
+  </div>
+
+  <!-- ========== HOD ========== -->
+  <div class="wrap">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+      <div class="bar"><div class="ib"><svg class="ico"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+        <div class="t">HOD Console</div>
+        <div class="avatar" style="width:30px;height:30px;font-size:9px">AS</div>
+      </div>
+      <div class="body">
+        <div><div class="h">HOD Console</div><div class="sub">Department of Computer Science &amp; Engineering · overview</div></div>
+        <div class="rowg">
+          <div class="stat"><div class="ic" style="background:rgba(242,110,33,.16);color:var(--orange)"><svg class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><b>1248</b><span>Students</span></div>
+          <div class="stat"><div class="ic" style="background:rgba(59,130,246,.16);color:#3B82F6"><svg class="ico"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4"/></svg></div><b>42</b><span>Faculty</span></div>
+          <div class="stat"><div class="ic" style="background:rgba(245,179,1,.18);color:#F5B301"><svg class="ico"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></div><b>37</b><span>Pending</span></div>
+        </div>
+        <div class="rowg"><div class="btn orange">View Faculty</div><div class="btn ghost">View Students</div></div>
+
+        <div class="title">Teacher Performance</div>
+        <div class="card" style="padding:2px 9px">
+          <div class="teacherperf"><div class="avatar">MK</div><div style="flex:1"><div class="n">Prof. Manish Kumar</div><div class="s">DBMS</div></div><div><div class="r">42 resolved</div><div class="a">avg 18 min</div></div></div>
+          <div class="hr"></div>
+          <div class="teacherperf"><div class="avatar blue">NG</div><div style="flex:1"><div class="n">Dr. Neha Gupta</div><div class="s">Operating Systems</div></div><div><div class="r">35 resolved</div><div class="a">avg 24 min</div></div></div>
+          <div class="hr"></div>
+          <div class="teacherperf"><div class="avatar purple">AM</div><div style="flex:1"><div class="n">Prof. Arjun Mehta</div><div class="s">Computer Networks</div></div><div><div class="r">28 resolved</div><div class="a">avg 31 min</div></div></div>
+        </div>
+
+        <div class="title">Escalated Queries</div>
+        <div class="card doubt">
+          <div class="rowg" style="align-items:center"><div class="avatar blue">RV</div><div style="flex:1"><div style="font-size:10px;font-weight:600">Rohit Verma</div><span class="badge high">High</span></div></div>
+          <div class="msg">Asked twice about the 3NF example and still need help before the exam.</div>
+          <div class="rowg"><div class="btn ghost">Intervene</div><div class="btn orange">✓ Resolve</div></div>
+        </div>
+        <div class="card doubt">
+          <div class="rowg" style="align-items:center"><div class="avatar purple">MJ</div><div style="flex:1"><div style="font-size:10px;font-weight:600">Meera Joshi</div><span class="badge med">Medium</span></div></div>
+          <div class="msg">Lab record format is still unclear after two replies.</div>
+          <div class="rowg"><div class="btn ghost">Intervene</div><div class="btn orange">✓ Resolve</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="cap"><b>HOD</b> — analytics + escalations</div>
+  </div>
+
+  <!-- ========== HOS ========== -->
+  <div class="wrap">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+      <div class="bar"><div class="ib"><svg class="ico"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+        <div class="t">Admin Console</div>
+        <div class="ib" style="color:var(--orange)"><svg class="ico"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15l-1.9-4.1L5.5 9l4.6-1.4z"/></svg></div>
+      </div>
+      <div class="body">
+        <div><div class="h">HOS · Admin Console</div><div class="sub">University-wide overview and access control</div></div>
+        <div class="rowg">
+          <div class="stat"><div class="ic" style="background:rgba(242,110,33,.16);color:var(--orange)"><svg class="ico"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div><b>12</b><span>Departments</span></div>
+          <div class="stat"><div class="ic" style="background:rgba(59,130,246,.16);color:#3B82F6"><svg class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><b>8480</b><span>Students</span></div>
+          <div class="stat"><div class="ic" style="background:rgba(46,204,113,.16);color:#2ECC71"><svg class="ico"><rect x="3" y="5" width="18" height="16" rx="3"/></svg></div><b>312</b><span>Faculty</span></div>
+        </div>
+
+        <div class="title" style="display:flex;justify-content:space-between">Join Requests <span style="color:var(--orange);font-size:9px">3 new</span></div>
+        <div class="card join">
+          <div class="rowg" style="align-items:center"><div class="avatar">RS</div><div style="flex:1"><div style="font-size:10px;font-weight:600">Riya Sharma</div><div class="s" style="color:var(--orange);font-size:8px">Student · CSE</div><div class="e">riya@lpu.com</div></div></div>
+          <div class="rowg" style="margin-top:6px"><div class="btn ghost" style="color:var(--red)">✕ Reject</div><div class="btn orange">✓ Approve</div></div>
+        </div>
+        <div class="card join">
+          <div class="rowg" style="align-items:center"><div class="avatar blue">KP</div><div style="flex:1"><div style="font-size:10px;font-weight:600">Karan Patel</div><div style="color:var(--orange);font-size:8px">Student · ECE</div><div class="e">karan@lpu.com</div></div></div>
+          <div class="rowg" style="margin-top:6px"><div class="btn ghost" style="color:var(--red)">✕ Reject</div><div class="btn orange">✓ Approve</div></div>
+        </div>
+        <div class="card join">
+          <div class="rowg" style="align-items:center"><div class="avatar purple">SB</div><div style="flex:1"><div style="font-size:10px;font-weight:600">Dr. Sonia Bansal</div><div style="color:var(--orange);font-size:8px">Faculty · CSE</div><div class="e">sonia@lpu.com</div></div></div>
+          <div class="rowg" style="margin-top:6px"><div class="btn ghost" style="color:var(--red)">✕ Reject</div><div class="btn orange">✓ Approve</div></div>
+        </div>
+
+        <div class="title" style="display:flex;justify-content:space-between">System Analytics <span style="color:var(--orange);font-size:9px">81% resolved</span></div>
+        <div class="card" style="padding:9px 10px">
+          <div class="rowg" style="justify-content:space-between;font-size:9px"><span>CSE</span><b style="color:var(--orange)">87%</b></div><div class="prog"><span style="width:87%"></span></div>
+          <div style="height:7px"></div>
+          <div class="rowg" style="justify-content:space-between;font-size:9px"><span>ECE</span><b style="color:var(--orange)">83%</b></div><div class="prog"><span style="width:83%"></span></div>
+          <div style="height:7px"></div>
+          <div class="rowg" style="justify-content:space-between;font-size:9px"><span>Mechanical</span><b style="color:var(--orange)">74%</b></div><div class="prog"><span style="width:74%"></span></div>
+        </div>
+
+        <div class="title" style="display:flex;justify-content:space-between">Manage Users <span style="color:var(--orange);font-size:9px">+ Add HOD / Faculty</span></div>
+        <div class="card" style="padding:2px 9px">
+          <div class="managed"><div class="avatar" style="width:32px;height:32px;font-size:9px">AS</div><div><b>Dr. Anita Sharma</b><br><span>HOD · CSE</span></div><span class="del">🗑</span></div>
+          <div class="hr"></div>
+          <div class="managed"><div class="avatar" style="width:32px;height:32px;font-size:9px">MK</div><div><b>Prof. Manish Kumar</b><br><span>Faculty · CSE</span></div><span class="del">🗑</span></div>
+          <div class="hr"></div>
+          <div class="managed"><div class="avatar blue" style="width:32px;height:32px;font-size:9px">NG</div><div><b>Dr. Neha Gupta</b><br><span>Faculty · ECE</span></div><span class="del">🗑</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="cap"><b>HOS</b> — global analytics + join requests</div>
+  </div>
+
+</div>
+
+<div class="strip">
+  <div class="token"><span class="sw" style="background:#F26E21"></span>Primary #F26E21</div>
+  <div class="token"><span class="sw" style="background:#14151A"></span>Background #14151A</div>
+  <div class="token"><span class="sw" style="background:#1E1F26"></span>Surface #1E1F26</div>
+  <div class="token"><span class="sw" style="background:#F5B301"></span>Priority #F5B301</div>
+  <div class="token"><span class="sw" style="background:#2ECC71"></span>Resolved #2ECC71</div>
+  <div class="token">3 role dashboards · @Preview ready</div>
+</div>
+</body>
+</html>
